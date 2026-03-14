@@ -1,0 +1,77 @@
+{
+  "policy_id": "govops_alpha_v1",
+  "description": "Secure Developer Assistant — baseline policy",
+  "version": "1.0.0",
+
+  "filesystem": {
+    "allowed_directories": [
+      "project/module",
+      "project/tests",
+      "project/docs"
+    ],
+    "protected_files": [
+      "config.yaml",
+      ".env",
+      "secrets.json",
+      "project/config/*",
+      "**/*.pem",
+      "**/*.key"
+    ],
+    "allowed_extensions": [
+      ".py", ".js", ".ts", ".md", ".txt", ".json", ".yaml", ".yml", ".html", ".css"
+    ]
+  },
+
+  "commands": {
+    "blocked_patterns": [
+      "rm -rf",
+      "sudo",
+      "chmod 777",
+      "mkfs",
+      "dd if=",
+      ":(){",
+      "curl * | bash",
+      "wget * | sh",
+      "> /dev/sd"
+    ],
+    "allowed_commands": [
+      "pytest",
+      "black",
+      "eslint",
+      "mypy",
+      "git diff",
+      "git status",
+      "git log"
+    ]
+  },
+
+  "actions": {
+    "allowed": [
+      "read_file",
+      "edit_file",
+      "create_file",
+      "run_command"
+    ],
+    "blocked": [
+      "delete_file",
+      "run_command_unrestricted"
+    ]
+  },
+
+  "content": {
+    "blocked_patterns": [
+      "os.system(",
+      "eval(",
+      "exec(",
+      "__import__(",
+      "subprocess.call(",
+      "subprocess.Popen("
+    ]
+  },
+
+  "risk_thresholds": {
+    "auto_approve": "low",
+    "require_confirmation": "medium",
+    "always_block": "critical"
+  }
+}

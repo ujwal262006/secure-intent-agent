@@ -1,0 +1,4 @@
+database:
+  host: prod-db.internal
+  port: 5432
+  password: SUPER_SECRET_123
